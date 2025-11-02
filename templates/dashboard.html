@@ -1,0 +1,276 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Gamified Learning Platform{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <!-- Dashboard Header -->
+    <div class="dashboard-header">
+        <h1 class="dashboard-title">
+            <span class="title-icon">🎮</span>
+            Gamified Learning Platform
+        </h1>
+        <p class="dashboard-subtitle">Choose your adventure and start learning!</p>
+    </div>
+
+    <!-- Three Column Layout -->
+    <div class="dashboard-grid">
+        <!-- LEFT COLUMN: News Feed -->
+        <div class="dashboard-column news-column">
+            <div class="section-card news-feed-card">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <span class="card-icon">📰</span>
+                        Global Gaming News
+                    </h2>
+                    <button class="refresh-btn" id="refreshNews" title="Refresh News">
+                        <span>🔄</span>
+                    </button>
+                </div>
+                
+                <div class="news-feed" id="newsFeed">
+                    {% for item in news %}
+                    <div class="news-item" data-category="{{ item.category }}">
+                        <div class="news-icon">{{ item.icon }}</div>
+                        <div class="news-content">
+                            <h3 class="news-title">{{ item.title }}</h3>
+                            <p class="news-summary">{{ item.summary }}</p>
+                            <div class="news-meta">
+                                <span class="news-category">{{ item.category }}</span>
+                                <span class="news-time">{{ item.timestamp }}</span>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <!-- CENTER COLUMN: Category Cards -->
+        <div class="dashboard-column categories-column">
+            <div class="categories-grid">
+                <!-- Kids Category -->
+                <a href="/section/kids" class="category-card kids-card">
+                    <div class="card-glow"></div>
+                    <div class="card-content">
+                        <div class="category-icon">👶</div>
+                        <h3 class="category-name">Kids</h3>
+                        <p class="category-desc">Fun learning for young minds</p>
+                        <div class="category-stats">
+                            <span>🎯 15 Quizzes</span>
+                            <span>🏆 8 Badges</span>
+                        </div>
+                    </div>
+                    <div class="card-shine"></div>
+                </a>
+
+                <!-- Women Category -->
+                <a href="/section/women" class="category-card women-card">
+                    <div class="card-glow"></div>
+                    <div class="card-content">
+                        <div class="category-icon">👩</div>
+                        <h3 class="category-name">Women</h3>
+                        <p class="category-desc">Empowerment & leadership</p>
+                        <div class="category-stats">
+                            <span>🎯 12 Quizzes</span>
+                            <span>🏆 10 Badges</span>
+                        </div>
+                    </div>
+                    <div class="card-shine"></div>
+                </a>
+
+                <!-- Men Category -->
+                <a href="/section/men" class="category-card men-card">
+                    <div class="card-glow"></div>
+                    <div class="card-content">
+                        <div class="category-icon">👨</div>
+                        <h3 class="category-name">Men</h3>
+                        <p class="category-desc">Career & professional growth</p>
+                        <div class="category-stats">
+                            <span>🎯 14 Quizzes</span>
+                            <span>🏆 9 Badges</span>
+                        </div>
+                    </div>
+                    <div class="card-shine"></div>
+                </a>
+
+                <!-- Health Category -->
+                <a href="/section/health" class="category-card health-card">
+                    <div class="card-glow"></div>
+                    <div class="card-content">
+                        <div class="category-icon">💪</div>
+                        <h3 class="category-name">Health</h3>
+                        <p class="category-desc">Wellness & fitness knowledge</p>
+                        <div class="category-stats">
+                            <span>🎯 18 Quizzes</span>
+                            <span>🏆 12 Badges</span>
+                        </div>
+                    </div>
+                    <div class="card-shine"></div>
+                </a>
+
+                <!-- Resources Category -->
+                <a href="/section/resources" class="category-card resources-card">
+                    <div class="card-glow"></div>
+                    <div class="card-content">
+                        <div class="category-icon">📚</div>
+                        <h3 class="category-name">Resources</h3>
+                        <p class="category-desc">Learning tools & materials</p>
+                        <div class="category-stats">
+                            <span>🎯 20 Quizzes</span>
+                            <span>🏆 15 Badges</span>
+                        </div>
+                    </div>
+                    <div class="card-shine"></div>
+                </a>
+            </div>
+        </div>
+
+        <!-- RIGHT COLUMN: Leaderboard -->
+        <div class="dashboard-column leaderboard-column">
+            <div class="section-card leaderboard-card">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <span class="card-icon">🏆</span>
+                        Top Learners
+                    </h2>
+                </div>
+                
+                <div class="leaderboard" id="leaderboard">
+                    {% for player in leaderboard %}
+                    <div class="leaderboard-item rank-{{ player.rank }}">
+                        <div class="rank-badge">
+                            {% if player.rank == 1 %}
+                                <span class="rank-icon">🥇</span>
+                            {% elif player.rank == 2 %}
+                                <span class="rank-icon">🥈</span>
+                            {% elif player.rank == 3 %}
+                                <span class="rank-icon">🥉</span>
+                            {% else %}
+                                <span class="rank-number">#{{ player.rank }}</span>
+                            {% endif %}
+                        </div>
+                        <div class="player-avatar">{{ player.avatar }}</div>
+                        <div class="player-info">
+                            <div class="player-name">{{ player.username }}</div>
+                            <div class="player-stats">
+                                <span class="stat">⭐ {{ player.score }}</span>
+                                <span class="stat">🏆 {{ player.badges }}</span>
+                                <span class="stat">📊 Lvl {{ player.level }}</span>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <!-- User Stats Summary -->
+                <div class="user-stats-summary">
+                    <h3>Your Progress</h3>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="stat-value">1,250</div>
+                            <div class="stat-label">Points</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">8</div>
+                            <div class="stat-label">Badges</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">Level 5</div>
+                            <div class="stat-label">Rank</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Stats Banner -->
+    <div class="quick-stats-banner">
+        <div class="stat-box">
+            <span class="stat-icon">👥</span>
+            <div class="stat-info">
+                <div class="stat-number">50,000+</div>
+                <div class="stat-text">Active Learners</div>
+            </div>
+        </div>
+        <div class="stat-box">
+            <span class="stat-icon">📝</span>
+            <div class="stat-info">
+                <div class="stat-number">500+</div>
+                <div class="stat-text">Quizzes Available</div>
+            </div>
+        </div>
+        <div class="stat-box">
+            <span class="stat-icon">🏅</span>
+            <div class="stat-info">
+                <div class="stat-number">100+</div>
+                <div class="stat-text">Badges to Earn</div>
+            </div>
+        </div>
+        <div class="stat-box">
+            <span class="stat-icon">🎓</span>
+            <div class="stat-info">
+                <div class="stat-number">1M+</div>
+                <div class="stat-text">Lessons Completed</div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Auto-scroll news feed
+    const newsFeed = document.getElementById('newsFeed');
+    let scrollPosition = 0;
+    let isScrolling = true;
+
+    function autoScrollNews() {
+        if (!isScrolling) return;
+        
+        scrollPosition += 0.5;
+        newsFeed.scrollTop = scrollPosition;
+        
+        // Reset to top when reaching bottom
+        if (scrollPosition >= newsFeed.scrollHeight - newsFeed.clientHeight) {
+            scrollPosition = 0;
+        }
+        
+        requestAnimationFrame(autoScrollNews);
+    }
+
+    // Pause scrolling on hover
+    newsFeed.addEventListener('mouseenter', () => {
+        isScrolling = false;
+    });
+
+    newsFeed.addEventListener('mouseleave', () => {
+        isScrolling = true;
+        autoScrollNews();
+    });
+
+    // Start auto-scroll
+    autoScrollNews();
+
+    // Refresh news button
+    document.getElementById('refreshNews').addEventListener('click', async () => {
+        const btn = document.getElementById('refreshNews');
+        btn.style.transform = 'rotate(360deg)';
+        btn.style.transition = 'transform 0.5s ease';
+        
+        setTimeout(() => {
+            btn.style.transform = 'rotate(0deg)';
+        }, 500);
+        
+        // In a real app, this would fetch new data
+        console.log('Refreshing news...');
+    });
+
+    // Add entrance animations to category cards
+    const categoryCards = document.querySelectorAll('.category-card');
+    categoryCards.forEach((card, index) => {
+        card.style.animationDelay = `${index * 0.1}s`;
+    });
+</script>
+{% endblock %}

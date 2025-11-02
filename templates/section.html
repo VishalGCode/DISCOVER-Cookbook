@@ -1,0 +1,158 @@
+{% extends "base.html" %}
+
+{% block title %}{{ category }} - Gamified Learning Platform{% endblock %}
+
+{% block content %}
+<div class="section-container">
+    <!-- Section Header -->
+    <div class="section-header">
+        <a href="/dashboard" class="back-button">
+            <span>←</span> Back to Dashboard
+        </a>
+        <h1 class="section-title">
+            <span class="section-icon">
+                {% if category == 'Kids' %}👶
+                {% elif category == 'Women' %}👩
+                {% elif category == 'Men' %}👨
+                {% elif category == 'Health' %}💪
+                {% elif category == 'Resources' %}📚
+                {% endif %}
+            </span>
+            {{ category }} Learning Hub
+        </h1>
+        <p class="section-subtitle">Explore videos, take quizzes, and earn badges!</p>
+    </div>
+
+    <!-- Video Section -->
+    <div class="videos-section">
+        <h2 class="section-heading">
+            <span class="heading-icon">📺</span>
+            Educational Videos
+        </h2>
+        
+        <div class="videos-grid">
+            {% for video in videos %}
+            <div class="video-card">
+                <div class="video-thumbnail">
+                    <iframe 
+                        src="{{ video.url }}" 
+                        title="{{ video.title }}"
+                        frameborder="0" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                        allowfullscreen>
+                    </iframe>
+                </div>
+                <div class="video-info">
+                    <h3 class="video-title">{{ video.title }}</h3>
+                    <p class="video-description">{{ video.description }}</p>
+                    <div class="video-meta">
+                        <span class="video-duration">⏱️ {{ video.duration }}</span>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Quiz Section -->
+    <div class="quiz-section">
+        <h2 class="section-heading">
+            <span class="heading-icon">❓</span>
+            Interactive Quiz Challenge
+        </h2>
+        
+        <div class="quiz-container" id="quizContainer">
+            <div class="quiz-progress">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="progress-text">
+                    Question <span id="currentQuestion">1</span> of <span id="totalQuestions">{{ quizzes|length }}</span>
+                </div>
+            </div>
+
+            <div class="quiz-content" id="quizContent">
+                <!-- Quiz questions will be dynamically loaded here -->
+            </div>
+
+            <div class="quiz-navigation">
+                <button class="quiz-btn secondary-btn" id="prevBtn" disabled>
+                    ← Previous
+                </button>
+                <button class="quiz-btn primary-btn" id="nextBtn">
+                    Next →
+                </button>
+                <button class="quiz-btn submit-btn" id="submitBtn" style="display: none;">
+                    Submit Quiz 🚀
+                </button>
+            </div>
+        </div>
+
+        <!-- Quiz Results (Hidden initially) -->
+        <div class="quiz-results" id="quizResults" style="display: none;">
+            <div class="results-content">
+                <div class="results-icon" id="resultsIcon">🎉</div>
+                <h3 class="results-title" id="resultsTitle">Congratulations!</h3>
+                <div class="results-score">
+                    <div class="score-circle">
+                        <span class="score-value" id="scoreValue">0</span>
+                        <span class="score-total">/ <span id="scoreTotal">0</span></span>
+                    </div>
+                    <div class="score-percentage" id="scorePercentage">0%</div>
+                </div>
+                <div class="results-message" id="resultsMessage"></div>
+                <div class="badge-earned" id="badgeEarned" style="display: none;">
+                    <h4>🏆 Badge Earned!</h4>
+                    <div class="earned-badge" id="earnedBadgeDisplay"></div>
+                </div>
+                <button class="quiz-btn primary-btn" id="retakeBtn">
+                    🔄 Retake Quiz
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Badges Section -->
+    <div class="badges-section">
+        <h2 class="section-heading">
+            <span class="heading-icon">🏆</span>
+            Available Badges
+        </h2>
+        
+        <div class="badges-grid">
+            {% for badge in badges %}
+            <div class="badge-card" data-rarity="{{ badge.rarity }}">
+                <div class="badge-icon" style="color: {{ badge.color }}">
+                    {{ badge.icon }}
+                </div>
+                <div class="badge-info">
+                    <h3 class="badge-name">{{ badge.name }}</h3>
+                    <p class="badge-description">{{ badge.description }}</p>
+                    <div class="badge-requirement">
+                        <span class="requirement-label">Requirement:</span>
+                        <span class="requirement-text">{{ badge.requirement }}</span>
+                    </div>
+                    <div class="badge-rarity {{ badge.rarity|lower }}">
+                        {{ badge.rarity }}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/quiz.js') }}"></script>
+<script>
+    // Initialize quiz with data from backend
+    const quizData = {{ quizzes|tojson }};
+    const category = "{{ category|lower }}";
+    
+    // Initialize the quiz when page loads
+    document.addEventListener('DOMContentLoaded', () => {
+        initializeQuiz(quizData, category);
+    });
+</script>
+{% endblock %}
